@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n=0 the binomial is one at every k. For k=0 and n>0 it is zero.",
+      "clause": "series",
+      "conclusion": "The term function is exactly the fixed A301311 coefficient series.",
+      "definitions": "The third FORMULA line uses the rising binomial and the weight 2^k/3^(k+1).",
+      "dependencies": "OEIS NAME and third FORMULA line at revision 14, with Mathlib Nat.choose.",
+      "hypotheses": "The natural binomial is cast to the reals before multiplying by the geometric weight.",
+      "nonvacuity": "For n=1 the binomial is k² and yields the recorded coefficient 10.",
+      "quantifiers": "For each n, the series uses all natural k starting at zero.",
+      "scope_and_credit": "Paul D. Hanna provided the rising series. A301310 instead uses the falling binomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=k=0 the natural upper binomial index is zero and choose(0,0)=1.",
+      "clause": "all-natural-indices",
+      "conclusion": "The identity provides one value for every term requested in the first COMMENTS line.",
+      "definitions": "The sequence OFFSET 0,2 begins at index zero.",
+      "dependencies": "OEIS OFFSET and the constant polynomial 1 in the case n=0.",
+      "hypotheses": "The target adds no restriction on the coefficient index.",
+      "nonvacuity": "The n=0 series and finite sum both give one.",
+      "quantifiers": "The outer universal quantifier covers every n in ℕ.",
+      "scope_and_credit": "The positive index restriction belongs to the separate second COMMENTS conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j=i the sign is one. At n=0 the single summand is one.",
+      "clause": "finite-expression",
+      "conclusion": "The resulting finite sum is an explicit expression for a(n).",
+      "definitions": "Finset.range uses exclusive right endpoints, so range (2*n+1) and range (j+1) give the intended bounds.",
+      "dependencies": "The rising polynomial has degree at most 2n, and the signed inner sum expands its j-th forward difference at zero.",
+      "hypotheses": "The sign exponent j-i is a natural number since i≤j. Binomial values and powers are combined in ℤ.",
+      "nonvacuity": "At n=2 the expression gives 370, the value in the OEIS example.",
+      "quantifiers": "The outer bound is inclusive at 2n and the inner bound is inclusive at j.",
+      "scope_and_credit": "TrureTuring’s pinned private series_value specializes to the weighted difference expression at m=2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The argument covers degree zero and the ratio stays 2/3 at every index.",
+      "clause": "series-convergence",
+      "conclusion": "The target proves both existence and the asserted value of the limit.",
+      "definitions": "HasSum identifies the real limit with the integer finite expression cast to ℝ.",
+      "dependencies": "The binomial generating series gives weighted sum 2^j for the j-th Newton basis element.",
+      "hypotheses": "The geometric ratio 2/3 has norm less than one. Each Newton basis sum then converges.",
+      "nonvacuity": "The normalized geometric series at n=0 has limit (1/3)/(1-2/3)=1.",
+      "quantifiers": "HasSum holds for the sequence of real summands at each given natural n.",
+      "scope_and_credit": "The independently compiled solution specializes the pinned polynomial argument across the complete domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "14155c86cd20d9a27c12859a1929c7cafeeb3cdb7abfd787a7c6662f0e7828ef",
+  "repository": "lean4human/L4H-20261208-205715-7BA6-HannaA301311FiniteExpression",
+  "reviewer_operation": "site-review-Og9SctHjr4m4ybiRwksI9V8jEAuY0RL0qXvYOjOBjXE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first COMMENTS line in revision 14 asks for a finite expression for every term. The third FORMULA line and OFFSET determine the complete rising-binomial series and its domain. The proposed explicit bounded sum gives a sufficient affirmative answer and the Lean target asserts its value via HasSum. The same OEIS revision presents a finite PARI coefficient procedure, which the source credit records. The signed Newton sum is the proposed answer in the frozen manuscript and is supported by the pinned later polynomial summation argument. The same-entry divisibility conjecture is separately recorded under the second COMMENTS line.",
+  "source_digest": "18370e7a1d9126409ae14d518e31326b7e240b2feba901e385c2bd0b62d07eb0",
+  "target_id": "proposition"
+}
