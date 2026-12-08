@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$a(n)=\\sum_{k=0}^{\\infty}\\frac{2^k}{3^{k+1}}\\binom{k^2+n-1}{n}.$$",
+      "id": "series",
+      "lean_fragment": "def HannaA301311.summand (n k : ℕ) : ℝ :=\n  (2 : ℝ) ^ k * (Nat.choose (k ^ 2 + n - 1) n : ℝ) / (3 : ℝ) ^ (k + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$n,k,i,j$ are natural numbers and zero is included.",
+      "id": "all-natural-indices",
+      "lean_fragment": "∀ n : ℕ, HasSum (HannaA301311.summand n) (HannaA301311.finiteExpression n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=\\sum_{j=0}^{2n}2^j\\sum_{i=0}^{j}(-1)^{j-i}\\binom{j}{i}\\binom{i^2+n-1}{n}.$$",
+      "id": "finite-expression",
+      "lean_fragment": "def HannaA301311.finiteExpression (n : ℕ) : ℤ :=\n  ∑ j ∈ Finset.range (2 * n + 1),\n    (2 : ℤ) ^ j * ∑ i ∈ Finset.range (j + 1),\n      (-1 : ℤ) ^ (j - i) * (j.choose i : ℤ) * (Nat.choose (i ^ 2 + n - 1) n : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The identity includes convergence of the series on the left.",
+      "id": "series-convergence",
+      "lean_fragment": "HasSum (HannaA301311.summand n) (HannaA301311.finiteExpression n : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9786f03deda5f11103f29e33007a98444a019a9c",
+  "reading": {
+    "en": {
+      "contribution": "The target gives one explicit answer at every natural index. It computes the coefficient by two bounded integer sums and asserts convergence of the defining real series to that value.",
+      "credit": "Hanna recorded the question and sequence in 2018, and the same revision includes Hanna’s finite PARI coefficient computation. Vaclav Kotesovec supplied the separately credited asymptotic. The explicit weighted forward-difference form specializes the pinned TrureTuring polynomial summation argument, with the constant term handled at index zero.",
+      "motivation": "Paul D. Hanna asks in the first COMMENTS line of OEIS A301311 for a finite expression for the terms of the rising-binomial geometric average.",
+      "statement": "For each natural number $n$, define the terms of OEIS A301311 by the rising-binomial average\n$$a(n)=\\sum_{k=0}^{\\infty}\\frac{2^k}{3^{k+1}}\\binom{k^2+n-1}{n}.$$\nHanna asks whether there is a finite expression for the terms of this sequence. Establish the following explicit finite expression, obtained by Newton forward differences, for every $n\\geq 0$.\n$$a(n)=\\sum_{j=0}^{2n}2^j\\sum_{i=0}^{j}(-1)^{j-i}\\binom{j}{i}\\binom{i^2+n-1}{n}.$$\nThe identity includes convergence of the series on the left.",
+      "title": "Hanna’s finite-expression question for OEIS A301311"
+    },
+    "zh": {
+      "contribution": "命题为每个自然数下标给出两个有界整数求和组成的显式公式，并断言定义级数在实数中收敛到该值。",
+      "credit": "Hanna 于 2018 年给出原问和数列定义，同版也保留其 PARI 有限连分式系数计算。渐近公式署名 Vaclav Kotesovec。这里的加权向前差分公式专门化了固定版本 TrureTuring 的多项式求和证明，并用常数多项式覆盖零下标。",
+      "motivation": "Paul D. Hanna 在 OEIS A301311 的首条 COMMENTS 中询问这组上升二项式系数的几何加权平均能否写成有限表达式。",
+      "statement": "对每个自然数 $n$，用下列上升二项式系数加权和定义 OEIS A301311 的数列项：\n$$a(n)=\\sum_{k=0}^{\\infty}\\frac{2^k}{3^{k+1}}\\binom{k^2+n-1}{n}.$$\nHanna 提问是否存在该数列各项的有限表达式。利用 Newton 向前差分所得到的如下显式有限求和式，请证明它对于所有 $n\\geq 0$ 成立。\n$$a(n)=\\sum_{j=0}^{2n}2^j\\sum_{i=0}^{j}(-1)^{j-i}\\binom{j}{i}\\binom{i^2+n-1}{n}.$$\n等式包含左侧定义级数的收敛性。",
+      "title": "Hanna 的 OEIS A301311 有限表达式问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-205715-7BA6-HannaA301311FiniteExpression",
+  "review_scope": {
+    "boundary_cases": "At n=0 all binomial coefficients in the series are one, the normalized geometric series has sum one and both finite sums contain only index zero. At k=0 and n>0 the upper index n-1 gives zero.",
+    "correspondence": {
+      "conclusion": "For each natural n the real series converges to the displayed explicit double sum with 0 ≤ j ≤ 2n and 0 ≤ i ≤ j.",
+      "correspondence": "The English manuscript, accepted Chinese and English mathematical text, portal Lean copy and formal Target.lean give the same input series, quantifiers and finite formula. The particular expression is a proposed answer to the existential question.",
+      "definitions": "Each summand is the real value of 2^k times Nat.choose (k^2+n-1) n divided by 3^(k+1). The finite expression is the full signed binomial expansion of the forward differences, weighted by 2^j.",
+      "hypotheses": "The coefficient index and the summation indices are natural numbers. The upper binomial index uses natural truncated subtraction. The infinite series takes values in the reals and the finite sums take values in the integers.",
+      "reviewer": "site-review-Og9SctHjr4m4ybiRwksI9V8jEAuY0RL0qXvYOjOBjXE",
+      "scope": "The positive answer covers every coefficient including n=0. A301311’s second COMMENTS line asks about divisibility by 10 at positive indices. A301310’s first COMMENTS line concerns the falling-binomial sequence.",
+      "source_statement": "Paul D. Hanna, OEIS A301311 revision 14 dated Mar 21, 2018, 08:21:13. The first COMMENTS line asks for a finite expression. NAME and FORMULA line 3 specify the rising-binomial average, and OFFSET gives the initial index zero."
+    },
+    "dependencies": "Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The proof uses the public eval_diff_iter_apply and coeff_cast at TrureTuring 0f32282effa807a75103fd2a4049cebab2bf2f71, and adapts the private value and series_value calculation.",
+    "domains": "Natural numbers for n, k, i and j, integers for the finite expression and reals for the HasSum identity.",
+    "nonvacuity": "The identity applies at n=0,1,2,3 and the finite expression gives 1, 10, 370, 22570, in agreement with the fixed source examples.",
+    "preparer": "site-publication-9786f03deda5f11103f29e33007a98444a019a9c",
+    "reviewer": "site-review-Og9SctHjr4m4ybiRwksI9V8jEAuY0RL0qXvYOjOBjXE",
+    "source_sha256": "18370e7a1d9126409ae14d518e31326b7e240b2feba901e385c2bd0b62d07eb0",
+    "target_digest": "337c5f11f860eb3e57b652ef0f7a12cea19b3bb5a2f5db494ad2f0962e1ba3dc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A301311, revision #14 (Mar 21, 2018, 08:21:13), first COMMENTS (%C) line. NAME (%N), third FORMULA (%F) line, OFFSET (%O 0,2) and AUTHOR (%A, Paul D. Hanna, Mar 18, 2018).",
+    "path": "README.md",
+    "prior_credit": "Hanna’s 2018 question and the finite PARI continued-fraction coefficient computation are recorded together in revision #14. At TrureTuring commit 0f32282effa807a75103fd2a4049cebab2bf2f71, the private theorem series_value (lines 340–378) gives the finite Newton sum value (lines 337–338) of a geometric polynomial average. The rising_eval and rising_degree lemmas (lines 478–487) identify the A301311 polynomial and its degree bound. The present target writes this finite expression explicitly at parameter m=2, with n=0 covered by the constant polynomial. The proof adapts those private lemmas using the public eval_diff_iter_apply and coeff_cast declarations. The upstream HannaA301311Divisibility.result settles the separate divisibility assertion.",
+    "revision": "9786f03deda5f11103f29e33007a98444a019a9c",
+    "sha256": "18370e7a1d9126409ae14d518e31326b7e240b2feba901e385c2bd0b62d07eb0"
+  },
+  "source_digest": "18370e7a1d9126409ae14d518e31326b7e240b2feba901e385c2bd0b62d07eb0",
+  "sources": {
+    "README.md": {
+      "sha256": "18370e7a1d9126409ae14d518e31326b7e240b2feba901e385c2bd0b62d07eb0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Data.Nat.Choose.Basic\n\nopen scoped BigOperators\n\n/-- The k-th summand of the coefficient formula in OEIS A301311, revision 14. -/\nnoncomputable def HannaA301311.summand (n k : ℕ) : ℝ :=\n  (2 : ℝ) ^ k * (Nat.choose (k ^ 2 + n - 1) n : ℝ) / (3 : ℝ) ^ (k + 1)\n\n/-- A finite expression in integer arithmetic using Newton forward differences. -/\ndef HannaA301311.finiteExpression (n : ℕ) : ℤ :=\n  ∑ j ∈ Finset.range (2 * n + 1),\n    (2 : ℤ) ^ j * ∑ i ∈ Finset.range (j + 1),\n      (-1 : ℤ) ^ (j - i) * (j.choose i : ℤ) * (Nat.choose (i ^ 2 + n - 1) n : ℤ)\n\n/-- A positive answer to the first COMMENTS question of OEIS A301311,\n    including convergence of the defining series for every index. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, HasSum (HannaA301311.summand n) (HannaA301311.finiteExpression n : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "337c5f11f860eb3e57b652ef0f7a12cea19b3bb5a2f5db494ad2f0962e1ba3dc"
+  },
+  "target_id": "proposition"
+}
