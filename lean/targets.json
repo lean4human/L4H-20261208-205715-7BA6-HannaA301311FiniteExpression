@@ -24,6 +24,30 @@
           "value": "该显式有限和仅需使用整数运算及从 0 到 2n 的下标即可计算各项，并确定收敛几何加权级数的和。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=0 all binomial coefficients in the series are one, the normalized geometric series has sum one and both finite sums contain only index zero. At k=0 and n>0 the upper index n-1 gives zero.",
+        "correspondence": {
+          "conclusion": "For each natural n the real series converges to the displayed explicit double sum with 0 ≤ j ≤ 2n and 0 ≤ i ≤ j.",
+          "correspondence": "The English manuscript, accepted Chinese and English mathematical text, portal Lean copy and formal Target.lean give the same input series, quantifiers and finite formula. The particular expression is a proposed answer to the existential question.",
+          "definitions": "Each summand is the real value of 2^k times Nat.choose (k^2+n-1) n divided by 3^(k+1). The finite expression is the full signed binomial expansion of the forward differences, weighted by 2^j.",
+          "hypotheses": "The coefficient index and the summation indices are natural numbers. The upper binomial index uses natural truncated subtraction. The infinite series takes values in the reals and the finite sums take values in the integers.",
+          "reviewer": "site-review-Og9SctHjr4m4ybiRwksI9V8jEAuY0RL0qXvYOjOBjXE",
+          "scope": "The positive answer covers every coefficient including n=0. A301311’s second COMMENTS line asks about divisibility by 10 at positive indices. A301310’s first COMMENTS line concerns the falling-binomial sequence.",
+          "source_statement": "Paul D. Hanna, OEIS A301311 revision 14 dated Mar 21, 2018, 08:21:13. The first COMMENTS line asks for a finite expression. NAME and FORMULA line 3 specify the rising-binomial average, and OFFSET gives the initial index zero."
+        },
+        "dependencies": "Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The proof uses the public eval_diff_iter_apply and coeff_cast at TrureTuring 0f32282effa807a75103fd2a4049cebab2bf2f71, and adapts the private value and series_value calculation.",
+        "domains": "Natural numbers for n, k, i and j, integers for the finite expression and reals for the HasSum identity.",
+        "evidence": {
+          "audit_sha256": "8be57a535bebd31fa7a0aa6dfedf79d40342d1b3c1c8afb4bbbbca3a25d2f99e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "14155c86cd20d9a27c12859a1929c7cafeeb3cdb7abfd787a7c6662f0e7828ef"
+        },
+        "nonvacuity": "The identity applies at n=0,1,2,3 and the finite expression gives 1, 10, 370, 22570, in agreement with the fixed source examples.",
+        "preparer": "site-publication-9786f03deda5f11103f29e33007a98444a019a9c",
+        "reviewer": "site-review-Og9SctHjr4m4ybiRwksI9V8jEAuY0RL0qXvYOjOBjXE",
+        "source_sha256": "18370e7a1d9126409ae14d518e31326b7e240b2feba901e385c2bd0b62d07eb0",
+        "target_digest": "337c5f11f860eb3e57b652ef0f7a12cea19b3bb5a2f5db494ad2f0962e1ba3dc"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "9786f03deda5f11103f29e33007a98444a019a9c",
         "sha256": "18370e7a1d9126409ae14d518e31326b7e240b2feba901e385c2bd0b62d07eb0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "337c5f11f860eb3e57b652ef0f7a12cea19b3bb5a2f5db494ad2f0962e1ba3dc"
     }
   }
